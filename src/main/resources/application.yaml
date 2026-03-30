@@ -3,12 +3,8 @@ spring:
     name: service-registry
 
   config:
-    import: "configserver:http://localhost:9000"
+    import: "configserver:"
 
-server:
-  port: 8761
-
-eureka:
-  client:
-    register-with-eureka: false
-    fetch-registry: false
+  cloud:
+    config:
+      uri: http://localhost:9000
